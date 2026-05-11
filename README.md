@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Visa Checklist Hub
 
-## Getting Started
+Visa Checklist Hub is an open source Next.js website for visa information sharing and client checklist preparation. It provides starter visa guides and printable document checklists without collecting sensitive client information.
 
-First, run the development server:
+## Tech Stack
+
+- Next.js App Router
+- TypeScript
+- Tailwind CSS
+- React
+
+## Features
+
+- Home page with project positioning and privacy-first scope
+- Visa guide index at `/guides`
+- Visa guide detail pages at `/guides/[slug]`
+- Checklist builder at `/checklist`
+- FAQ, privacy policy, and disclaimer pages
+- Three starter checklists:
+  - France Schengen Tourist Visa
+  - Spain Schengen Tourist Visa
+  - United States B1/B2 Visitor Visa
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000` after starting the development server.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Add a New Checklist
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Open `data/checklists.ts`.
+2. Add a new object to `checklistTemplates`.
+3. Include `id`, `country`, `visaType`, `applicantType`, `lastUpdated`, `summary`, and `sections`.
+4. For each section, include `title` and `items`.
+5. For each item, include `id`, `name`, `required`, `note`, and optional `warning`.
+6. Do not include private customer data or sensitive identifiers.
 
-## Learn More
+## Add a New Guide
 
-To learn more about Next.js, take a look at the following resources:
+1. Open `data/visaGuides.ts`.
+2. Add a new object to `visaGuides`.
+3. Include `slug`, `title`, `country`, `visaType`, `lastUpdated`, `summary`, and `sections`.
+4. Keep wording professional and remind users to check official requirements.
+5. Match the guide slug with any links you add elsewhere.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Privacy Warning
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The current version does not collect client documents, passport numbers, ID numbers, bank statements, phone numbers, UID, visa appointment account details, or private client case information. Do not add database, authentication, payment, file upload, or sensitive client data storage without a formal privacy review.
 
-## Deploy on Vercel
+## Disclaimer
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project provides general preparation information only. It is not legal or immigration advice. Visa approval is not guaranteed, and applicants must check current official requirements before submission.
